@@ -1,0 +1,20 @@
+%% DPS Task 2 — Control state machine (driving behaviour)
+stateDiagram-v2
+    [*] --> NORMAL_FOLLOWING
+
+    NORMAL_FOLLOWING --> GAP_OPENING : GAP_OPEN_COMMAND received
+    GAP_OPENING --> NORMAL_FOLLOWING : GAP_CLOSE_COMMAND received
+
+    NORMAL_FOLLOWING --> DEGRADED_FOLLOWING : link lost
+    DEGRADED_FOLLOWING --> NORMAL_FOLLOWING : link restored
+    DEGRADED_FOLLOWING --> DECOUPLED : timer > 5s
+
+    NORMAL_FOLLOWING --> EMERGENCY_BRAKE : gap < d_critical OR EMERGENCY_BRAKE received
+    DEGRADED_FOLLOWING --> EMERGENCY_BRAKE : gap < d_critical OR EMERGENCY_BRAKE received
+    GAP_OPENING --> EMERGENCY_BRAKE : gap < d_critical OR EMERGENCY_BRAKE received
+
+    EMERGENCY_BRAKE --> DECOUPLED : vehicle stopped / safe, broadcast to trucks behind
+
+    note right of NORMAL_FOLLOWING : h = 0.5 s
+    note right of DEGRADED_FOLLOWING : h = 1.5 s
+    note right of GAP_OPENING : h = 3.0 s

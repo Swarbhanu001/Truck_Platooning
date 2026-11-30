@@ -1,0 +1,19 @@
+%% DPS Task 1 — Communication state machine (platoon membership)
+%% One instance runs in every truck.
+stateDiagram-v2
+    [*] --> STANDALONE
+
+    STANDALONE --> JOINING : driver requests platooning / send JOIN_REQUEST
+
+    JOINING --> IN_PLATOON : JOIN_ACCEPT received / store platoon_id, predecessor_id, successor_id, role
+    JOINING --> STANDALONE : JOIN_REJECT or 3x timeout / notify driver
+
+    IN_PLATOON --> STANDALONE : silence > 5s / forced decouple, notify driver
+    IN_PLATOON --> LEAVING : driver requests exit / send LEAVE_REQUEST
+
+    LEAVING --> STANDALONE : LEAVE_ACK received / relink neighbours, open gap, release control
+
+    state IN_PLATOON {
+        LEADER
+        FOLLOWER
+    }

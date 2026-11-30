@@ -1,0 +1,22 @@
+%% DPS Task 2 — Activity diagram: one control cycle (every 50 ms)
+flowchart TD
+    start((start cycle)) --> sensors[read own sensors<br/>speed, gap_measured]
+    sensors --> queue[read message queue<br/>predecessor speed, acceleration, brake]
+    queue --> linkcheck{status message<br/>within 300 ms?}
+    linkcheck -- no --> degraded[mode = DEGRADED]
+    linkcheck -- yes --> normal[mode = NORMAL]
+    degraded --> danger{gap < d_critical OR<br/>EMERGENCY_BRAKE received?}
+    normal --> danger
+    danger -- yes --> emerg[mode = EMERGENCY<br/>broadcast EMERGENCY_BRAKE<br/>a_cmd = a_min]
+    danger -- no --> ddes[compute d_desired = d_min + h * v_own]
+    ddes --> err[e = gap_measured - d_desired]
+    err --> pid[a_fb = PID of e]
+    pid --> ff{link OK?}
+    ff -- yes --> withff[a_cmd = a_fb + a_ff]
+    ff -- no --> noff[a_cmd = a_fb]
+    withff --> clamp[clamp a_cmd to physical limits]
+    noff --> clamp
+    emerg --> clamp
+    clamp --> act[apply a_cmd to actuators]
+    act --> send[broadcast own STATUS<br/>speed, acceleration, brake, sensor_ok]
+    send --> stop((end cycle))
