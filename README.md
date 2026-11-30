@@ -6,12 +6,12 @@ A leader truck with a driver is followed by driverless trucks. The trucks talk t
 
 ## Team
 
-| Member | Responsibility |
-|---|---|
-| _Name 1_ | _e.g. DPS Task 1 — communication_ |
-| _Name 2_ | _e.g. DPS Task 2 — control_ |
-| _Name 3_ | _e.g. ESE Task 1 — requirements, use cases_ |
-| _Name 4_ | _e.g. DPS Task 3 — implementation_ |
+| Member |
+|---|
+| _Name 1_ |
+| _Name 2_ |
+| _Name 3_ |
+| _Name 4_ |
 
 ## Repository structure
 
