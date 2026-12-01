@@ -8,7 +8,7 @@ A leader truck with a driver is followed by driverless trucks. The trucks talk t
 
 | Member |
 |---|
-| _Name 1_ |
+| Ahbane Abdelhamid |
 | _Name 2_ |
 |Elnur Allazov |
 |Amirhossein Owji |
