@@ -10,7 +10,7 @@ A leader truck with a driver is followed by driverless trucks. The trucks talk t
 |---|
 | _Name 1_ |
 | _Name 2_ |
-| _Name 3_ |
+|Elnur Allazov |
 | _Name 4_ |
 
 ## Repository structure
