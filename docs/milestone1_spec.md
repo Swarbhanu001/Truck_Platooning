@@ -289,16 +289,22 @@ Task 1 , first version. Embedded Systems Engineering, semester project, FH Dortm
 
 ### 1.1 Requirements:
 
-REQ-01 — Join a platoon. A standalone truck shall be able to request to join a platoon; the platoon leader shall accept or reject the request within a bounded time.
-REQ-02 — Leave a platoon. A truck in a platoon shall be able to request to leave; the system shall relink the remaining trucks (predecessor/successor) and open a gap before it exits.
-REQ-03 — Maintain safe following distance. Each follower truck shall continuously adjust its acceleration to keep a target distance from its predecessor, based on a time-headway spacing policy.
-REQ-04 — Exchange status data. Every truck shall broadcast its own speed, acceleration, braking state and sensor status at a fixed interval (50 ms), so following trucks can use it in their control loop.
-REQ-05 — Detect communication loss. Each truck shall detect when it has not received its predecessor's status within a defined timeout (300 ms) and switch to a degraded, radar-only following mode.
-REQ-06 — Emergency braking. Any truck that detects an imminent collision risk (gap below a critical threshold) shall broadcast an emergency brake signal and brake immediately; all trucks receiving it shall brake immediately too.
-REQ-07 — Controlled gap opening/closing. The leader shall be able to command a follower to open or close its gap (e.g., to let another vehicle merge in), and the follower shall adjust its headway accordingly.
+
+| ID | Requirement | Description |
+| :--- | :--- | :--- |
+| **REQ-01** | **Join a platoon** | A standalone truck shall be able to request to join a platoon; the platoon leader shall accept or reject the request within a bounded time. |
+| **REQ-02** | **Leave a platoon** | A truck in a platoon shall be able to request to leave; the system shall relink the remaining trucks (predecessor/successor) and open a gap before it exits. |
+| **REQ-03** | **Maintain safe following distance** | Each follower truck shall continuously adjust its acceleration to keep a target distance from its predecessor, based on a time-headway spacing policy. |
+| **REQ-04** | **Exchange status data** | Every truck shall broadcast its own speed, acceleration, braking state, and sensor status at a fixed interval (50 ms), so following trucks can use it in their control loop. |
+| **REQ-05** | **Detect communication loss** | Each truck shall detect when it has not received its predecessor's status within a defined timeout (300 ms) and switch to a degraded, radar-only following mode. |
+| **REQ-06** | **Emergency braking** | Any truck that detects an imminent collision risk (gap below a critical threshold) shall broadcast an emergency brake signal and brake immediately; all trucks receiving it shall brake immediately too. |
+| **REQ-07** | **Controlled gap opening/closing** | The leader shall be able to command a follower to open or close its gap (e.g., to let another vehicle merge in), and the follower shall adjust its headway accordingly. |
+
 
 Non-functional requirements
 
-REQ-08 — Bounded message size. All inter-truck messages shall fit in a fixed-size 32-byte frame, to keep transmission time and processing predictable.
-REQ-09 — Robustness to permanent link loss. If communication with the predecessor is lost for longer than a defined threshold (5 s), the affected truck shall safely decouple from the platoon rather than remain in degraded mode indefinitely.
-REQ-10 — Real-time control cycle. The control loop (read sensors, compute commanded acceleration, apply to actuators) shall execute at a fixed cycle rate (every 50 ms) so the system behaves predictably under load.
+
+| **REQ-08** | **Bounded message size** | All inter-truck messages shall fit in a fixed-size 32-byte frame, to keep transmission time and processing predictable. |
+| **REQ-09** | **Robustness to permanent link loss** | If communication with the predecessor is lost for longer than a defined threshold (5 s), the affected truck shall safely decouple from the platoon rather than remain in degraded mode indefinitely. |
+| **REQ-10** | **Real-time control cycle** | The control loop (read sensors, compute commanded acceleration, apply to actuators) shall execute at a fixed cycle rate (every 50 ms) so the system behaves predictably under load. |
+
