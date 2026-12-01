@@ -303,7 +303,8 @@ Task 1 , first version. Embedded Systems Engineering, semester project, FH Dortm
 
 Non-functional requirements
 
-
+| ID | Requirement | Description |
+| :--- | :--- | :--- |
 | **REQ-08** | **Bounded message size** | All inter-truck messages shall fit in a fixed-size 32-byte frame, to keep transmission time and processing predictable. |
 | **REQ-09** | **Robustness to permanent link loss** | If communication with the predecessor is lost for longer than a defined threshold (5 s), the affected truck shall safely decouple from the platoon rather than remain in degraded mode indefinitely. |
 | **REQ-10** | **Real-time control cycle** | The control loop (read sensors, compute commanded acceleration, apply to actuators) shall execute at a fixed cycle rate (every 50 ms) so the system behaves predictably under load. |
