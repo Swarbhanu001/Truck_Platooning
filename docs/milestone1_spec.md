@@ -1,4 +1,4 @@
-# Truck Platooning — Milestone 1
+# Truck Platooning — Milestone 1 DPS
 
 Tasks 1 and 2, first version. Distributed and Parallel Systems, semester project, FH Dortmund.
 
@@ -279,7 +279,9 @@ flowchart TD
     send --> stop((end cycle))
 ```
 ---
-Tasks 1 , first version. Embedded Systems Engineering, semester project, FH Dortmund.
+# Truck Platooning — Milestone 1 ESE
+
+Task 1 , first version. Embedded Systems Engineering, semester project, FH Dortmund.
 
 ---
 
